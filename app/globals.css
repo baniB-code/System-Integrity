@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * ZamboWorks design tokens — ported from the Figma Make export (theme.css).
+ * Values are expressed as HSL triplets so they compose with Tailwind's
+ * `hsl(var(--...))` color references.
+ */
+@layer base {
+  :root {
+    /* Brand palette in HSL */
+    --background: 60 21% 97%;          /* #FAFAF7 off-white */
+    --foreground: 211 60% 11%;         /* #0B1B2B ink */
+
+    --card: 0 0% 100%;
+    --card-foreground: 211 60% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 211 60% 11%;
+
+    --primary: 175 77% 26%;            /* #0F766E teal */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 38 86% 69%;           /* #F5C26B sand */
+    --secondary-foreground: 211 60% 11%;
+
+    --accent: 25 95% 53%;              /* #F97316 coral */
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;    /* #6B7280 warm gray */
+
+    --destructive: 0 73% 50%;          /* #DC2626 */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 211 60% 11% / 0.1;
+    --input: 211 60% 11% / 0.1;
+    --ring: 175 77% 26%;
+
+    --radius: 1rem;
+  }
+
+  /* Dark mode kept available but not the default — the spec is light-first */
+  .dark {
+    --background: 211 60% 6%;
+    --foreground: 60 21% 97%;
+    --card: 211 60% 9%;
+    --card-foreground: 60 21% 97%;
+    --popover: 211 60% 9%;
+    --popover-foreground: 60 21% 97%;
+    --primary: 175 60% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 38 60% 55%;
+    --secondary-foreground: 211 60% 11%;
+    --accent: 25 90% 55%;
+    --accent-foreground: 0 0% 100%;
+    --muted: 211 30% 14%;
+    --muted-foreground: 220 9% 70%;
+    --destructive: 0 73% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 60 21% 97% / 0.1;
+    --input: 60 21% 97% / 0.1;
+    --ring: 175 60% 45%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: rgba(11, 27, 43, 0.08);
+  }
+  html {
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: #FAFAF7;
+    color: #0B1B2B;
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Utility helpers used across the app */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hidden {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
